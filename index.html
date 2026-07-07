@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE BALANCE — Official Movie Site</title>
+<meta name="description" content="The Balance — an epic fantasy feature film. Not a war of armies, but of ideas. Equilibrium is everything." />
+<meta property="og:title" content="THE BALANCE — Official Movie Site" />
+<meta property="og:description" content="What if the fate of the world didn't lie in victory… but in equilibrium?" />
+<meta property="og:image" content="assets/images/still-temple.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<noscript><style>.preloader{display:none}.reveal{opacity:1;transform:none}.hero-word::after{content:"BALANCE"}</style></noscript>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%23d9a648' stroke-width='6'/><circle cx='50' cy='10' r='9' fill='%236db8e8'/></svg>" />
+</head>
+<body>
+
+<!-- ══════════ PRELOADER ══════════ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <svg class="bracelet" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="bracelet-ring" cx="100" cy="100" r="72" />
+      <circle class="gem gem-1" cx="100" cy="28"  r="8" />
+      <circle class="gem gem-2" cx="168" cy="78"  r="8" />
+      <circle class="gem gem-3" cx="142" cy="158" r="8" />
+      <circle class="gem gem-4" cx="58"  cy="158" r="8" />
+      <circle class="gem gem-5" cx="32"  cy="78"  r="8" />
+    </svg>
+    <p class="preloader-text">restoring balance</p>
+  </div>
+  <div class="curtain curtain-light"></div>
+  <div class="curtain curtain-dark"></div>
+</div>
+
+<!-- ══════════ AMBIENT FX ══════════ -->
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="cursor-orb" id="cursorOrb" aria-hidden="true"></div>
+<div class="progress-beam" aria-hidden="true"><span id="progressFill"></span></div>
+
+<!-- ══════════ NAV ══════════ -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" aria-label="The Balance — home">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="12" r="9" fill="var(--relic)" stroke="none"/></svg>
+    <span>THE&nbsp;BALANCE</span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <a href="#story">Story</a>
+    <a href="#scenes">Scenes</a>
+    <a href="#worlds">Worlds</a>
+    <a href="#characters">Characters</a>
+    <a href="#storyboard">Storyboard</a>
+    <a href="#media">Soundtrack</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img class="hero-still" src="assets/images/still-temple.png" alt="" />
+    <svg class="hero-ring" viewBox="0 0 600 600">
+      <defs>
+        <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#b4502a"/><stop offset="35%" stop-color="#d9a648"/>
+          <stop offset="52%" stop-color="#efe3c8"/><stop offset="70%" stop-color="#9cc8e8"/>
+          <stop offset="100%" stop-color="#6db8e8"/>
+        </linearGradient>
+      </defs>
+      <circle class="ring-c" cx="300" cy="300" r="262"/>
+      <circle class="ring-c ring-c-inner" cx="300" cy="300" r="238"/>
+      <g class="ring-gems">
+        <circle cx="300" cy="38"  r="10" fill="#e07b2f"/>
+        <circle cx="549" cy="219" r="8"  fill="#6db8e8"/>
+        <circle cx="454" cy="512" r="8"  fill="#9db873"/>
+        <circle cx="146" cy="512" r="8"  fill="#a888d8"/>
+        <circle cx="51"  cy="219" r="8"  fill="#efe3c8"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-kicker reveal">A war is coming — not of armies, but of ideas</p>
+    <h1 class="hero-title" aria-label="The Balance">
+      <span class="hero-the">THE</span>
+      <span class="hero-word" id="heroWord"></span>
+    </h1>
+    <p class="hero-tag reveal">What if the fate of the world didn&rsquo;t lie in victory&hellip;<br /><em>but in equilibrium?</em></p>
+    <div class="hero-actions reveal">
+      <button class="btn btn-flame" data-video="assets/video/even-if-it-burns.mp4" data-title="The Balance — Preview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Watch the Preview
+      </button>
+      <a class="btn btn-ghost" href="#scenes">See the First Look</a>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#story" aria-label="Scroll to story">
+    <span class="hero-scroll-line"></span>
+    <span>scroll</span>
+  </a>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Ancient Magic ✦ Buried Truths ✦ A Mountain That Moves ✦ A Temple That Breathes ✦ The Cave Erupts ✦ A Truth Never Meant To Be Uncovered ✦ Balance Over Power ✦&nbsp;</span>
+    <span>Ancient Magic ✦ Buried Truths ✦ A Mountain That Moves ✦ A Temple That Breathes ✦ The Cave Erupts ✦ A Truth Never Meant To Be Uncovered ✦ Balance Over Power ✦&nbsp;</span>
+  </div>
+</div>
+
+<!-- ══════════ STORY ══════════ -->
+<section class="story section" id="story">
+  <div class="section-head">
+    <p class="eyebrow reveal">The Story</p>
+    <h2 class="reveal">This is no<br /><em>hero&rsquo;s tale.</em></h2>
+  </div>
+  <div class="story-grid">
+    <div class="story-col reveal">
+      <p class="lede">Seventeen-year-old <strong>David</strong> has never felt like he belonged — not at school, and not at home. He is haunted by his father&rsquo;s disappearance, and by a bracelet he was warned <em>never</em> to remove.</p>
+      <p>When a silent stranger appears, David is pulled into a hidden world of ancient guardians, vanishing cities, magic, and whispered prophecies — a world tied to his own bloodline.</p>
+    </div>
+    <div class="story-col reveal">
+      <p>Joined by <strong>Kim</strong>, a fearless girl who sees past his doubt, and <strong>Darian</strong>, a fallen warrior seeking redemption, David journeys to collect the ancient gemstones that unlock his true destiny — hunted at every step by the dark sorcerer <strong>Tyrian</strong> and his master, <strong>Xander</strong>: the embodiment of imbalance.</p>
+      <p class="story-close">The key to defeating evil is not overwhelming force —<br /><strong>it is the wisdom to sacrifice power for the greater good.</strong></p>
+    </div>
+  </div>
+  <blockquote class="prophecy reveal">
+    <p>&ldquo;A path written in <span class="w-flame">flame</span> and <span class="w-shadow">shadow</span>.&rdquo;</p>
+  </blockquote>
+</section>
+
+<!-- ══════════ SCENES / FIRST LOOK ══════════ -->
+<section class="scenes section-flush" id="scenes">
+  <div class="section-head scenes-head">
+    <p class="eyebrow reveal">First Look</p>
+    <h2 class="reveal">Frames from<br /><em>the hidden world.</em></h2>
+  </div>
+  <div class="filmstrip-wrap reveal">
+    <button class="strip-arrow strip-prev" id="stripPrev" aria-label="Previous frames">‹</button>
+    <div class="filmstrip" id="filmstrip">
+      <figure class="frame-card">
+        <button data-image="assets/images/still-prophet.png" data-title="A Path Written in Flame" aria-label="View: A Path Written in Flame">
+          <img src="assets/images/still-prophet.png" loading="lazy" alt="An old prophet with a staff crossing the desert at sunset" />
+        </button>
+        <figcaption><strong>A Path Written in Flame</strong>The Old Man crosses the endless dunes.</figcaption>
+      </figure>
+      <figure class="frame-card">
+        <button data-image="assets/images/still-inheritance.png" data-title="The Inheritance" aria-label="View: The Inheritance">
+          <img src="assets/images/still-inheritance.png" loading="lazy" alt="An old guardian with a glowing blue amulet speaking to a young boy" />
+        </button>
+        <figcaption><strong>The Inheritance</strong>The amulet chooses its keeper.</figcaption>
+      </figure>
+      <figure class="frame-card">
+        <button data-image="assets/images/still-temple.png" data-title="The Temple That Breathes" aria-label="View: The Temple That Breathes">
+          <img src="assets/images/still-temple.png" loading="lazy" alt="A vast ruined temple where light falls on a giant statue holding a sphere" />
+        </button>
+        <figcaption><strong>The Temple That Breathes</strong>Before the Guardian of the Balance.</figcaption>
+      </figure>
+      <figure class="frame-card">
+        <button data-image="assets/images/still-hunter.png" data-title="The Hunter" aria-label="View: The Hunter">
+          <img src="assets/images/still-hunter.png" loading="lazy" alt="Close-up of a menacing hunter's face" />
+        </button>
+        <figcaption><strong>The Hunter</strong>Tyrian closes in.</figcaption>
+      </figure>
+      <figure class="frame-card">
+        <button data-image="assets/images/still-servants.png" data-title="Servants of Shadow" aria-label="View: Servants of Shadow">
+          <img src="assets/images/still-servants.png" loading="lazy" alt="Two dark-clad hunters walking through a misty cave temple" />
+        </button>
+        <figcaption><strong>Servants of Shadow</strong>They walk where light fears to.</figcaption>
+      </figure>
+      <figure class="frame-card">
+        <button data-image="assets/images/still-guardian.png" data-title="The Last Guardian" aria-label="View: The Last Guardian">
+          <img src="assets/images/still-guardian.png" loading="lazy" alt="A dying old guardian in the sand, face to face with his hunter" />
+        </button>
+        <figcaption><strong>The Last Guardian</strong>A secret passes with the sands.</figcaption>
+      </figure>
+      <figure class="frame-card">
+        <button data-image="assets/images/still-eclipse.png" data-title="The Imbalance Rises" aria-label="View: The Imbalance Rises">
+          <img src="assets/images/still-eclipse.png" loading="lazy" alt="A young hero raising an amulet before a giant lava demon under a black eclipse" />
+        </button>
+        <figcaption><strong>The Imbalance Rises</strong>David faces Xander beneath the black sun.</figcaption>
+      </figure>
+    </div>
+    <button class="strip-arrow strip-next" id="stripNext" aria-label="Next frames">›</button>
+  </div>
+</section>
+
+<!-- ══════════ DUALITY / WORLDS ══════════ -->
+<section class="duality" id="worlds" aria-label="One world, two forces — drag to shift the balance">
+  <div class="duality-caption">
+    <p class="eyebrow">The Worlds</p>
+    <h2>One world.<br />Two forces.</h2>
+    <p class="duality-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12H2m6 0-3-3m3 3-3 3m8-3h6m-6 0 3-3m-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> drag to shift the balance</p>
+  </div>
+
+  <!-- LIGHT WORLD — golden desert dusk -->
+  <div class="world world-light" aria-hidden="true">
+    <svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe2a8" stop-opacity=".95"/><stop offset="100%" stop-color="#ffe2a8" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="skyLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2a1810"/><stop offset="45%" stop-color="#b4502a"/><stop offset="100%" stop-color="#e8a24b"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="800" fill="url(#skyLight)"/>
+      <circle cx="720" cy="470" r="260" fill="url(#sunGlow)"/>
+      <circle cx="720" cy="470" r="90" fill="#ffdf94"/>
+      <g class="float-slow"><path d="M560 260 L640 120 L730 250 Z" fill="#3a2415" opacity=".85"/><ellipse cx="645" cy="268" rx="95" ry="10" fill="#1f1209" opacity=".5"/></g>
+      <path d="M0 800 L0 560 L180 420 L340 560 L470 470 L640 620 L820 480 L980 600 L1140 460 L1300 590 L1440 500 L1440 800 Z" fill="#2e1c0e"/>
+      <path d="M0 800 L0 650 L220 540 L420 660 L600 570 L840 700 L1080 580 L1260 680 L1440 620 L1440 800 Z" fill="#170d05"/>
+      <g fill="#0c0603"><path d="M660 800 V640 l60 -50 60 50 V800 Z"/><rect x="700" y="690" width="40" height="110"/><rect x="640" y="700" width="16" height="100"/><rect x="784" y="700" width="16" height="100"/></g>
+      <rect x="712" y="712" width="16" height="88" fill="#ffce7a" opacity=".9"/>
+    </svg>
+    <p class="world-label"><span>The World of Light</span>Guardians, vanishing cities, dawn over the moving mountain.</p>
+  </div>
+
+  <!-- SHADOW WORLD (clipped on top) — relic-blue night -->
+  <div class="world world-dark" id="worldDark" aria-hidden="true">
+    <svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#9fd4f8" stop-opacity=".8"/><stop offset="100%" stop-color="#9fd4f8" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="skyDark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#04060c"/><stop offset="55%" stop-color="#0b1524"/><stop offset="100%" stop-color="#173049"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="800" fill="url(#skyDark)"/>
+      <g class="stars" fill="#cfe8f8">
+        <circle cx="120" cy="90" r="1.6"/><circle cx="300" cy="150" r="1.1"/><circle cx="480" cy="70" r="1.4"/><circle cx="900" cy="110" r="1.2"/><circle cx="1100" cy="60" r="1.7"/><circle cx="1300" cy="140" r="1.2"/><circle cx="760" cy="90" r="1"/><circle cx="1000" cy="200" r="1.3"/><circle cx="200" cy="220" r="1"/><circle cx="1380" cy="240" r="1.4"/>
+      </g>
+      <circle cx="720" cy="470" r="240" fill="url(#moonGlow)"/>
+      <circle cx="720" cy="470" r="80" fill="#dceefc"/>
+      <g class="float-slow"><path d="M560 260 L640 120 L730 250 Z" fill="#0c1728" opacity=".95"/><ellipse cx="645" cy="268" rx="95" ry="10" fill="#060c18" opacity=".7"/></g>
+      <path d="M0 800 L0 560 L180 420 L340 560 L470 470 L640 620 L820 480 L980 600 L1140 460 L1300 590 L1440 500 L1440 800 Z" fill="#0b1524"/>
+      <path d="M0 800 L0 650 L220 540 L420 660 L600 570 L840 700 L1080 580 L1260 680 L1440 620 L1440 800 Z" fill="#050a12"/>
+      <g fill="#02050a"><path d="M660 800 V640 l60 -50 60 50 V800 Z"/><rect x="700" y="690" width="40" height="110"/><rect x="640" y="700" width="16" height="100"/><rect x="784" y="700" width="16" height="100"/></g>
+      <rect x="712" y="712" width="16" height="88" fill="#6db8e8" opacity=".85"/>
+      <g fill="#ff4d3e"><circle cx="1180" cy="640" r="4"/><circle cx="1196" cy="640" r="4"/></g>
+    </svg>
+    <p class="world-label world-label-dark"><span>The World of Shadow</span>Demons in the dark, a temple that breathes, truth buried deep.</p>
+  </div>
+
+  <div class="duality-handle" id="dualityHandle" role="slider" tabindex="0" aria-label="Balance between light and shadow" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <span class="handle-line"></span>
+    <span class="handle-knob">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </div>
+  <p class="equilibrium" id="equilibrium">⟡ equilibrium ⟡</p>
+</section>
+
+<!-- ══════════ CHARACTERS ══════════ -->
+<section class="characters section" id="characters">
+  <div class="section-head">
+    <p class="eyebrow reveal">The Casting Room</p>
+    <h2 class="reveal">Destiny is shaped<br /><em>by choice, not blood.</em></h2>
+    <p class="section-sub reveal">Every face below is production-canon. Touch a portrait to open the full casting reference sheet.</p>
+  </div>
+  <div class="char-grid">
+    <article class="char-card align-light reveal" style="--accent:#6db8e8">
+      <button class="char-photo" data-image="assets/characters/david.png" data-title="David — Casting Reference">
+        <img src="assets/characters/thumbs/david.jpg" alt="David — a 17-year-old with messy dark hair" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>David</h3><p class="char-role">The Chosen Heir</p>
+        <p>Seventeen, skeptical, and bound to a bracelet he was told never to remove. His greatest strength isn&rsquo;t the blue-white fire at his wrist — it&rsquo;s his heart.</p>
+        <span class="char-align">alignment · light</span>
+      </div>
+    </article>
+    <article class="char-card align-light reveal" style="--accent:#d9a648">
+      <button class="char-photo" data-image="assets/characters/kim.png" data-title="Kim — Casting Reference">
+        <img src="assets/characters/thumbs/kim.jpg" alt="Kim — a determined teenage girl with long dark hair" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>Kim</h3><p class="char-role">The Fearless Compass</p>
+        <p>David&rsquo;s brave, intelligent companion — warmth balanced with steel. Wit, wards, a journal, and a flashlight she is not afraid to use.</p>
+        <span class="char-align">alignment · light</span>
+      </div>
+    </article>
+    <article class="char-card align-balance reveal" style="--accent:#7ba7d9">
+      <button class="char-photo" data-image="assets/characters/darian.png" data-title="Darian — Casting Reference">
+        <img src="assets/characters/thumbs/darian.jpg" alt="Darian — a stern warrior with dark wavy hair" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>Darian</h3><p class="char-role">The Fallen Warrior</p>
+        <p>A fallen guardian — and the enemy&rsquo;s own son. He carries the weight of his past and walks beside David to buy it back, one act of redemption at a time.</p>
+        <span class="char-align">alignment · balance</span>
+      </div>
+    </article>
+    <article class="char-card align-balance reveal" style="--accent:#cbb089">
+      <button class="char-photo" data-image="assets/characters/lynn.png" data-title="Lynn — Casting Reference">
+        <img src="assets/characters/thumbs/lynn.jpg" alt="Lynn — a wise woman in her fifties with silver-streaked hair" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>Lynn</h3><p class="char-role">The Guardian of Knowledge</p>
+        <p>Keeper of ancient wisdom and forbidden texts. She sees the patterns others miss, guards what must never be lost — and speaks only what is needed.</p>
+        <span class="char-align">alignment · balance</span>
+      </div>
+    </article>
+    <article class="char-card align-balance reveal" style="--accent:#b98a4e">
+      <button class="char-photo" data-image="assets/characters/old-man.png" data-title="The Old Man — Casting Reference">
+        <img src="assets/characters/thumbs/old-man.jpg" alt="The Old Man — a weathered desert wanderer with a long white beard" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>The Old Man</h3><p class="char-role">The Gatekeeper</p>
+        <p>A wanderer who guards the hidden entrance in the desert. He speaks little — every word carries weight — and the sand itself answers when he calls.</p>
+        <span class="char-align">alignment · balance</span>
+      </div>
+    </article>
+    <article class="char-card align-balance reveal" style="--accent:#a08558">
+      <button class="char-photo" data-image="assets/characters/tamron.png" data-title="Tamron — Casting Reference">
+        <img src="assets/characters/thumbs/tamron.jpg" alt="Tamron — an ancient giant with a great dark beard" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>Tamron</h3><p class="char-role">The Giant Guardian</p>
+        <p>Ten feet of ancient, patient power. For centuries he has kept the sacred chamber, standing as the living ward between the mortal realm and the dark.</p>
+        <span class="char-align">alignment · balance</span>
+      </div>
+    </article>
+    <article class="char-card align-light reveal" style="--accent:#9db873">
+      <button class="char-photo" data-image="assets/characters/doron.png" data-title="Doron — Casting Reference">
+        <img src="assets/characters/thumbs/doron.jpg" alt="Doron — a small dwarf with large ears and bright curious eyes" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>Doron</h3><p class="char-role">The Castle Dwarf</p>
+        <p>An eccentric dwarf who lives in the villain&rsquo;s own castle — innocent, oddly wise, unintentionally hilarious, and secretly on David&rsquo;s side.</p>
+        <span class="char-align">alignment · light</span>
+      </div>
+    </article>
+    <article class="char-card align-light reveal" style="--accent:#b0b8c8">
+      <button class="char-photo" data-image="assets/characters/bob.png" data-title="Bob — Casting Reference">
+        <img src="assets/characters/thumbs/bob.jpg" alt="Bob — a cheerful limo driver with curly salt-and-pepper hair" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>Bob</h3><p class="char-role">The Unlucky Chauffeur</p>
+        <p>A limo driver who just wanted an easy night. When magical chaos erupts, Bob panics first, cracks jokes second — and somehow ends up helping anyway.</p>
+        <span class="char-align">alignment · light</span>
+      </div>
+    </article>
+    <article class="char-card align-light reveal" style="--accent:#e8c97a">
+      <button class="char-photo" data-image="assets/characters/rich-woman.png" data-title="The Rich Woman — Casting Reference">
+        <img src="assets/characters/thumbs/rich-woman.jpg" alt="The Rich Woman — an elegant socialite in cream and gold" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>The Rich Woman</h3><p class="char-role">The Socialite</p>
+        <p>Bob&rsquo;s status-obsessed client, dragged out of first class and into the adventure — where she slowly learns what actually matters.</p>
+        <span class="char-align">alignment · herself</span>
+      </div>
+    </article>
+    <article class="char-card align-dark reveal" style="--accent:#c8402e">
+      <button class="char-photo" data-image="assets/characters/tyrian.png" data-title="Tyrian — Casting Reference">
+        <img src="assets/characters/thumbs/tyrian.jpg" alt="Tyrian — a cold, sharp-featured man in dark robes" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>Tyrian</h3><p class="char-role">The Fallen Brother</p>
+        <p>Once a guardian of balance — now consumed by darkness. Intelligent, relentless, emotionally wounded. He would unravel the light and remake reality in his image.</p>
+        <span class="char-align">alignment · shadow</span>
+      </div>
+    </article>
+    <article class="char-card align-dark char-wide reveal" style="--accent:#d43a2a">
+      <button class="char-photo" data-image="assets/characters/xander.png" data-title="Xander — Casting Reference">
+        <img src="assets/characters/thumbs/xander-wide.jpg" alt="Xander — an imposing older sorcerer with slicked-back hair and deep-set eyes" loading="lazy" />
+        <span class="char-zoom">✦ casting sheet</span>
+      </button>
+      <div class="char-body">
+        <h3>Xander</h3><p class="char-role">The Imbalance</p>
+        <p>The supreme dark sorcerer — master of Tyrian, father of the fallen. Calculating beyond mortal comprehension, he views balance itself as weakness and the world as something to be corrected.</p>
+        <span class="char-align">alignment · shadow</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════ GEMSTONES ══════════ -->
+<section class="gemstones section" id="gemstones">
+  <div class="section-head">
+    <p class="eyebrow reveal">The Gemstones</p>
+    <h2 class="reveal">Five stones.<br /><em>One destiny.</em></h2>
+    <p class="section-sub reveal">Scattered across a hidden world, the ancient gemstones unlock the true power of the bracelet. Choose a stone.</p>
+  </div>
+  <div class="gem-stage reveal">
+    <div class="gem-row" role="tablist" aria-label="The five gemstones">
+      <button class="gem-btn is-active" role="tab" aria-selected="true" data-gem="0" style="--gc:#e07b2f"><svg viewBox="0 0 60 60"><polygon points="30,4 52,22 44,52 16,52 8,22"/></svg><span>Ember</span></button>
+      <button class="gem-btn" role="tab" aria-selected="false" data-gem="1" style="--gc:#6db8e8"><svg viewBox="0 0 60 60"><polygon points="30,4 52,22 44,52 16,52 8,22"/></svg><span>Tide</span></button>
+      <button class="gem-btn" role="tab" aria-selected="false" data-gem="2" style="--gc:#9db873"><svg viewBox="0 0 60 60"><polygon points="30,4 52,22 44,52 16,52 8,22"/></svg><span>Root</span></button>
+      <button class="gem-btn" role="tab" aria-selected="false" data-gem="3" style="--gc:#a888d8"><svg viewBox="0 0 60 60"><polygon points="30,4 52,22 44,52 16,52 8,22"/></svg><span>Crown</span></button>
+      <button class="gem-btn" role="tab" aria-selected="false" data-gem="4" style="--gc:#efe3c8"><svg viewBox="0 0 60 60"><polygon points="30,4 52,22 44,52 16,52 8,22"/></svg><span>Balance</span></button>
+    </div>
+    <div class="gem-lore" id="gemLore" aria-live="polite">
+      <h3 id="gemName">The Ember Stone</h3>
+      <p class="gem-virtue" id="gemVirtue">✦ Courage</p>
+      <p id="gemText">Forged where the mountain first moved. It answers only to those who act while afraid — the first stone David must claim, and the first time he chooses to stand.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ STORYBOARD BOOK ══════════ -->
+<section class="storyboard section-flush" id="storyboard">
+  <div class="section-head sb-head">
+    <p class="eyebrow reveal">The Production Vault</p>
+    <h2 class="reveal">Open the<br /><em>storyboard tome.</em></h2>
+    <p class="section-sub reveal">Recovered from the hidden cave: the film&rsquo;s first three scenes, bound in leather. Turn the pages — or touch a page to study it up close.</p>
+  </div>
+
+  <div class="book-stage reveal">
+    <div class="book" id="book">
+      <!-- sheet 0: cover -->
+      <div class="sheet" data-sheet="0">
+        <div class="face front cover-front">
+          <div class="cover-emboss">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="12" r="7" fill="currentColor"/></svg>
+            <h3>The<br />Balance</h3>
+            <p>Storyboards<br />· Scenes I – III ·</p>
+          </div>
+        </div>
+        <div class="face back page-paper title-page">
+          <h4>The Balance</h4>
+          <p class="tp-rule">✦ ✦ ✦</p>
+          <p>Production storyboards<br />for the motion picture</p>
+          <p class="tp-by">Written by Alon Shimony</p>
+        </div>
+      </div>
+      <!-- sheets 1–4: boards -->
+      <div class="sheet" data-sheet="1">
+        <div class="face front page-paper"><img src="assets/storyboard/pages/sb-01.jpg" alt="Storyboard — Scene 1: The Old Man reaches the hidden cave" loading="lazy" data-image="assets/storyboard/sb-01.png" data-title="Scene 1 — The Old Man Reaches the Hidden Cave" /></div>
+        <div class="face back page-paper"><img src="assets/storyboard/pages/sb-02.jpg" alt="Storyboard — Scene 2 part 1: Inside the hidden cave" loading="lazy" data-image="assets/storyboard/sb-02.png" data-title="Scene 2 · Part 1 — Inside the Hidden Cave" /></div>
+      </div>
+      <div class="sheet" data-sheet="2">
+        <div class="face front page-paper"><img src="assets/storyboard/pages/sb-03.jpg" alt="Storyboard — Scene 2 part 2" loading="lazy" data-image="assets/storyboard/sb-03.png" data-title="Scene 2 · Part 2 — Inside the Hidden Cave" /></div>
+        <div class="face back page-paper"><img src="assets/storyboard/pages/sb-04.jpg" alt="Storyboard — Scene 2 part 3" loading="lazy" data-image="assets/storyboard/sb-04.png" data-title="Scene 2 · Part 3 — Inside the Hidden Cave" /></div>
+      </div>
+      <div class="sheet" data-sheet="3">
+        <div class="face front page-paper"><img src="assets/storyboard/pages/sb-05.jpg" alt="Storyboard — Scene 2 part 4" loading="lazy" data-image="assets/storyboard/sb-05.png" data-title="Scene 2 · Part 4 — Inside the Hidden Cave" /></div>
+        <div class="face back page-paper"><img src="assets/storyboard/pages/sb-06.jpg" alt="Storyboard — Scene 3 part 1: The cave erupts" loading="lazy" data-image="assets/storyboard/sb-06.png" data-title="Scene 3 · Part 1 — The Cave Erupts" /></div>
+      </div>
+      <div class="sheet" data-sheet="4">
+        <div class="face front page-paper"><img src="assets/storyboard/pages/sb-07.jpg" alt="Storyboard — Scene 3 part 2" loading="lazy" data-image="assets/storyboard/sb-07.png" data-title="Scene 3 · Part 2 — The Cave Erupts" /></div>
+        <div class="face back page-paper"><img src="assets/storyboard/pages/sb-08.jpg" alt="Storyboard — Scene 3 part 3" loading="lazy" data-image="assets/storyboard/sb-08.png" data-title="Scene 3 · Part 3 — The Cave Erupts" /></div>
+      </div>
+      <!-- sheet 5: end page (never flips) -->
+      <div class="sheet sheet-end" data-sheet="5">
+        <div class="face front page-paper end-page">
+          <p>to be continued<span>· on screen ·</span></p>
+        </div>
+        <div class="face back cover-front"></div>
+      </div>
+    </div>
+
+    <div class="book-ui">
+      <button class="book-btn" id="bookPrev" aria-label="Previous pages">‹ <span>back</span></button>
+      <p class="book-caption" id="bookCaption">A tome bound in shadow. Open it.</p>
+      <button class="book-btn" id="bookNext" aria-label="Next pages"><span>open the tome</span> ›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SOUNDTRACK & MEDIA ══════════ -->
+<section class="media section" id="media">
+  <div class="section-head">
+    <p class="eyebrow reveal">Soundtrack</p>
+    <h2 class="reveal">The sound of<br /><em>equilibrium.</em></h2>
+  </div>
+
+  <div class="score reveal" aria-label="Original score">
+    <p class="score-label">Original Motion Picture Score</p>
+    <div class="score-list" id="scoreList">
+      <div class="track" data-src="assets/audio/score-desert-storm.mp3">
+        <button class="track-play" aria-label="Play Desert Storm"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <div class="track-info">
+          <h4>Desert Storm</h4>
+          <div class="track-bar" role="slider" aria-label="Seek Desert Storm" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="track-fill"></span></div>
+        </div>
+        <span class="track-time">–:––</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="track" data-src="assets/audio/score-journey-continues.mp3">
+        <button class="track-play" aria-label="Play The Journey Continues"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <div class="track-info">
+          <h4>The Journey Continues</h4>
+          <div class="track-bar" role="slider" aria-label="Seek The Journey Continues" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="track-fill"></span></div>
+        </div>
+        <span class="track-time">–:––</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="track" data-src="assets/audio/score-pushing-forward.mp3">
+        <button class="track-play" aria-label="Play Pushing Forward"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <div class="track-info">
+          <h4>Pushing Forward</h4>
+          <div class="track-bar" role="slider" aria-label="Seek Pushing Forward" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="track-fill"></span></div>
+        </div>
+        <span class="track-time">–:––</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="track" data-src="assets/audio/score-there-is-no-hope.mp3">
+        <button class="track-play" aria-label="Play There Is No Hope"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <div class="track-info">
+          <h4>There Is No Hope</h4>
+          <div class="track-bar" role="slider" aria-label="Seek There Is No Hope" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="track-fill"></span></div>
+        </div>
+        <span class="track-time">–:––</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+  </div>
+
+  <p class="score-label songs-label reveal">Songs from the World of the Film</p>
+  <div class="media-grid">
+    <article class="media-card reveal">
+      <button class="media-thumb" data-video="assets/video/even-if-it-burns.mp4" data-title="Even If It Burns — Preview" aria-label="Play: Even If It Burns — preview">
+        <video src="assets/video/even-if-it-burns.mp4#t=12" preload="metadata" muted playsinline tabindex="-1"></video>
+        <span class="play-ring"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+      <h3>Even If It Burns</h3><p>Official preview &amp; anthem — the fire that starts the journey.</p>
+    </article>
+    <article class="media-card reveal">
+      <button class="media-thumb" data-video="assets/video/other-side.mp4" data-title="The Balance — Other Side" aria-label="Play: Other Side">
+        <video src="assets/video/other-side.mp4#t=8" preload="metadata" muted playsinline tabindex="-1"></video>
+        <span class="play-ring"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+      <h3>Other Side</h3><p>A song from across the veil — the world of shadow answers.</p>
+    </article>
+    <article class="media-card reveal">
+      <button class="media-thumb" data-video="assets/video/theme-song.mp4" data-title="The Balance — Main Theme" aria-label="Play: The Balance theme">
+        <video src="assets/video/theme-song.mp4#t=8" preload="metadata" muted playsinline tabindex="-1"></video>
+        <span class="play-ring"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+      <h3>The Balance — Theme</h3><p>The main theme. Equilibrium, in a melody.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════ FILM FACTS ══════════ -->
+<section class="facts section" id="film">
+  <div class="facts-band reveal">
+    <div class="fact"><span class="fact-k">Genre</span><span class="fact-v">Fantasy / Adventure</span></div>
+    <div class="fact"><span class="fact-k">Format</span><span class="fact-v">Feature Film · ~120 min</span></div>
+    <div class="fact"><span class="fact-k">Audience</span><span class="fact-v">Ages 12+ · Family</span></div>
+    <div class="fact"><span class="fact-k">Status</span><span class="fact-v">Script Complete · Ready for Production</span></div>
+  </div>
+  <p class="facts-tone reveal">In the spirit of <em>Harry Potter</em> × <em>The Goonies</em> × <em>Avatar: The Last Airbender</em> — whimsical world-building, grounded emotion, modern humor.</p>
+</section>
+
+<!-- ══════════ CONTACT / FOOTER ══════════ -->
+<footer class="footer" id="contact">
+  <div class="footer-glow" aria-hidden="true"></div>
+  <p class="eyebrow reveal">The scales are waiting</p>
+  <h2 class="footer-title reveal">Bring <em>The&nbsp;Balance</em><br />to the screen.</h2>
+  <div class="footer-actions reveal">
+    <a class="btn btn-flame" href="mailto:alonstudio@gmail.com?subject=The%20Balance%20—%20Feature%20Film">✉ alonstudio@gmail.com</a>
+    <a class="btn btn-ghost" href="tel:+972544638129">+972&nbsp;54&nbsp;463&nbsp;8129</a>
+  </div>
+  <p class="footer-credit reveal">Written by <strong>Alon Shimony</strong></p>
+  <p class="footer-fine">© 2026 The Balance. Ancient magic, buried truths, and the thin line between darkness and light.</p>
+</footer>
+
+</main>
+
+<!-- ══════════ LIGHTBOX ══════════ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <figure class="lightbox-frame">
+    <video id="lightboxVideo" controls playsinline hidden></video>
+    <img id="lightboxImg" alt="" hidden />
+    <figcaption id="lightboxTitle"></figcaption>
+  </figure>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
