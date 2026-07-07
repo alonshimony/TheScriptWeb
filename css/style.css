@@ -1054,6 +1054,33 @@ body.has-cursor .cursor-orb { opacity: 1; }
   .track-time { display: none; }
 }
 
+/* ── mobile / low-power GPU diet ─────────────────────────
+   iOS WebKit kills pages that exceed its GPU memory budget.
+   Big blur filters, full-screen blend modes, and many
+   backdrop-filters are the main offenders — trim them on
+   touch devices while keeping the look. */
+@media (pointer: coarse), (max-width: 700px) {
+  .hero-still { animation: none; }
+  .hero-ring { filter: none; opacity: .75; }
+  .ring-gems circle { filter: none; }
+  #fx { mix-blend-mode: normal; opacity: .8; }
+  .lightbox {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: rgba(5, 3, 2, .97);
+  }
+  .nav-links {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: rgba(8, 5, 3, .98);
+  }
+  .play-ring, .handle-knob, .char-zoom, .strip-arrow, .btn-ghost {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .play-ring { background: rgba(8, 5, 3, .72); }
+  .char-sigil, .gem-btn svg { filter: none; }
+  .hero-word { filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .8)); }
+  .book::after { display: none; }
+}
+
 /* ── reduced motion ──────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

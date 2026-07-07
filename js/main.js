@@ -80,7 +80,8 @@
   if (!reduceMotion && canvas) {
     const ctx = canvas.getContext("2d");
     let W, H, parts = [];
-    const COUNT = matchMedia("(max-width: 680px)").matches ? 34 : 80;
+    // keep the particle budget tiny on touch devices — iOS GPU memory is scarce
+    const COUNT = matchMedia("(pointer: coarse), (max-width: 680px)").matches ? 16 : 80;
 
     const resize = () => {
       W = canvas.width = innerWidth;
