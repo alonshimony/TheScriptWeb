@@ -22,6 +22,31 @@
     heroWord.appendChild(s);
   });
 
+  /* ── hero poster video ─────────────────────── */
+  const heroVideo = document.getElementById("heroVideo");
+  if (heroVideo) {
+    if (reduceMotion) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.pause();
+    } else {
+      const goLive = () => heroVideo.classList.add("is-live");
+      if (heroVideo.readyState >= 3 && !heroVideo.paused) goLive();
+      heroVideo.addEventListener("playing", goLive, { once: true });
+      const tryPlay = () => {
+        const p = heroVideo.play();
+        if (p) p.catch(() => {});
+      };
+      // some browsers block autoplay until first interaction / tab focus
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && heroVideo.paused) tryPlay();
+      });
+      window.addEventListener("pointerdown", () => {
+        if (heroVideo.paused) tryPlay();
+      }, { once: true });
+      tryPlay();
+    }
+  }
+
   /* ── nav ───────────────────────────────────── */
   const nav = document.getElementById("nav");
   const burger = document.getElementById("navBurger");
