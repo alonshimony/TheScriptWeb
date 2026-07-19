@@ -22,6 +22,31 @@
     heroWord.appendChild(s);
   });
 
+  /* ── hero poster video ─────────────────────── */
+  const heroVideo = document.getElementById("heroVideo");
+  if (heroVideo) {
+    if (reduceMotion) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.pause();
+    } else {
+      const goLive = () => heroVideo.classList.add("is-live");
+      if (heroVideo.readyState >= 3 && !heroVideo.paused) goLive();
+      heroVideo.addEventListener("playing", goLive, { once: true });
+      const tryPlay = () => {
+        const p = heroVideo.play();
+        if (p) p.catch(() => {});
+      };
+      // some browsers block autoplay until first interaction / tab focus
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && heroVideo.paused) tryPlay();
+      });
+      window.addEventListener("pointerdown", () => {
+        if (heroVideo.paused) tryPlay();
+      }, { once: true });
+      tryPlay();
+    }
+  }
+
   /* ── nav ───────────────────────────────────── */
   const nav = document.getElementById("nav");
   const burger = document.getElementById("navBurger");
@@ -355,6 +380,26 @@
     if (currentTrack) currentTrack.classList.add("is-playing");
   });
 
+  /* ── teaser player ─────────────────────────── */
+  const teaserVideo = document.getElementById("teaserVideo");
+  const teaserPlay = document.getElementById("teaserPlay");
+  if (teaserVideo && teaserPlay) {
+    teaserPlay.addEventListener("click", () => {
+      scoreAudio.pause();
+      teaserVideo.controls = true;
+      teaserVideo.play().catch(() => {});
+    });
+    teaserVideo.addEventListener("play", () => {
+      scoreAudio.pause();
+      teaserPlay.classList.add("is-hidden");
+      teaserVideo.controls = true;
+    });
+    teaserVideo.addEventListener("ended", () => {
+      teaserPlay.classList.remove("is-hidden");
+      teaserVideo.controls = false;
+    });
+  }
+
   /* ── lightbox (video + image) ──────────────── */
   const lightbox = document.getElementById("lightbox");
   const lbVideo = document.getElementById("lightboxVideo");
@@ -373,6 +418,7 @@
       lbVideo.src = video;
       lbVideo.play().catch(() => {});
       scoreAudio.pause();
+      if (teaserVideo) teaserVideo.pause();
     } else {
       lbVideo.hidden = true;
       lbImg.hidden = false;
