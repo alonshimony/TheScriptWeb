@@ -380,6 +380,26 @@
     if (currentTrack) currentTrack.classList.add("is-playing");
   });
 
+  /* ── teaser player ─────────────────────────── */
+  const teaserVideo = document.getElementById("teaserVideo");
+  const teaserPlay = document.getElementById("teaserPlay");
+  if (teaserVideo && teaserPlay) {
+    teaserPlay.addEventListener("click", () => {
+      scoreAudio.pause();
+      teaserVideo.controls = true;
+      teaserVideo.play().catch(() => {});
+    });
+    teaserVideo.addEventListener("play", () => {
+      scoreAudio.pause();
+      teaserPlay.classList.add("is-hidden");
+      teaserVideo.controls = true;
+    });
+    teaserVideo.addEventListener("ended", () => {
+      teaserPlay.classList.remove("is-hidden");
+      teaserVideo.controls = false;
+    });
+  }
+
   /* ── lightbox (video + image) ──────────────── */
   const lightbox = document.getElementById("lightbox");
   const lbVideo = document.getElementById("lightboxVideo");
@@ -398,6 +418,7 @@
       lbVideo.src = video;
       lbVideo.play().catch(() => {});
       scoreAudio.pause();
+      if (teaserVideo) teaserVideo.pause();
     } else {
       lbVideo.hidden = true;
       lbImg.hidden = false;
